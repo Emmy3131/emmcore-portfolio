@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Emmanuel Nnaemeka",
 
-  brand: "EmmCore",
+  brand: "EmmCore-global-networks LMT",
 
   role: "Full-Stack Developer",
 

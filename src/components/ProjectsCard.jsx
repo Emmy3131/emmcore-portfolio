@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import {
   FaArrowUpRightFromSquare,
@@ -6,10 +7,9 @@ import {
 import { Link } from "react-router-dom";
 
 function ProjectCard({ project, index }) {
-  const hasImage =
-    project.screenshots &&
-    project.screenshots.length > 0 &&
-    project.screenshots[0]?.image;
+  const screenshot = project.screenshots?.[0];
+
+  const hasImage = Boolean(screenshot?.image);
 
   return (
     <motion.article
@@ -33,12 +33,9 @@ function ProjectCard({ project, index }) {
         hover:border-cyan-400/20
         hover:shadow-2xl
         hover:shadow-cyan-400/5
-        section-padding
       "
     >
-      {/* =====================================================
-          PROJECT VISUAL
-      ===================================================== */}
+      {/* PROJECT SCREENSHOT */}
       <Link
         to={`/projects/${project.slug}`}
         className="block"
@@ -47,57 +44,31 @@ function ProjectCard({ project, index }) {
         <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#080808]">
 
           {hasImage ? (
-            <>
-              {/* Real project image */}
-              <img
-                src={project.screenshots[0].image}
-                alt={`${project.title} project screenshot`}
-                loading="lazy"
-                className="
-                  absolute
-                  inset-0
-                  h-full
-                  w-full
-                  object-cover
-                  transition-transform
-                  duration-700
-                  group-hover:scale-105
-                "
-              />
-
-              {/* Dark overlay */}
-              <div
-                className="
-                  absolute
-                  inset-0
-                  bg-gradient-to-t
-                  from-black/70
-                  via-black/10
-                  to-transparent
-                "
-              />
-
-              {/* Hover overlay */}
-              <div
-                className="
-                  absolute
-                  inset-0
-                  bg-cyan-400/0
-                  transition-colors
-                  duration-500
-                  group-hover:bg-cyan-400/5
-                "
-              />
-            </>
+            <img
+              src={screenshot.image}
+              alt={
+                screenshot.alt ||
+                `${project.title} project screenshot`
+              }
+              loading="lazy"
+              className="
+                absolute
+                inset-0
+                h-full
+                w-full
+                object-contain
+                p-2
+                transition-transform
+                duration-700
+                group-hover:scale-[1.02]
+              "
+            />
           ) : (
-            /* =================================================
-               FALLBACK VISUAL
-            ================================================= */
             <>
-              {/* Gradient background */}
+              {/* FALLBACK BACKGROUND */}
               <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/10 via-[#0A0A0A] to-indigo-500/10" />
 
-              {/* Decorative grid */}
+              {/* DECORATIVE GRID */}
               <div
                 className="absolute inset-0 opacity-[0.08]"
                 style={{
@@ -107,7 +78,7 @@ function ProjectCard({ project, index }) {
                 }}
               />
 
-              {/* Browser mockup */}
+              {/* BROWSER MOCKUP */}
               <div
                 className="
                   absolute
@@ -125,14 +96,12 @@ function ProjectCard({ project, index }) {
                   group-hover:scale-[1.03]
                 "
               >
-                {/* Browser header */}
                 <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
                   <span className="h-2 w-2 rounded-full bg-red-400/60" />
                   <span className="h-2 w-2 rounded-full bg-yellow-400/60" />
                   <span className="h-2 w-2 rounded-full bg-green-400/60" />
                 </div>
 
-                {/* Browser content */}
                 <div className="p-5">
                   <div className="mb-5 h-3 w-32 rounded-full bg-cyan-400/20" />
 
@@ -149,12 +118,12 @@ function ProjectCard({ project, index }) {
             </>
           )}
 
-          {/* Category */}
+          {/* CATEGORY */}
           <div className="absolute bottom-5 left-5 rounded-full border border-white/10 bg-black/70 px-4 py-2 text-xs font-medium text-zinc-300 backdrop-blur-md">
             {project.category}
           </div>
 
-          {/* Case study indicator */}
+          {/* CASE STUDY INDICATOR */}
           <div
             className="
               absolute
@@ -183,12 +152,10 @@ function ProjectCard({ project, index }) {
         </div>
       </Link>
 
-      {/* =====================================================
-          CONTENT
-      ===================================================== */}
+      {/* PROJECT CONTENT */}
       <div className="p-7">
 
-        {/* Title + number */}
+        {/* TITLE AND DESCRIPTION */}
         <div className="flex items-start justify-between gap-5">
           <div className="min-w-0">
             <Link
@@ -210,9 +177,7 @@ function ProjectCard({ project, index }) {
           </span>
         </div>
 
-        {/* =================================================
-            TECHNOLOGIES
-        ================================================= */}
+        {/* TECHNOLOGIES */}
         <div className="mt-6 flex flex-wrap gap-2">
           {project.technologies?.slice(0, 5).map((technology) => (
             <span
@@ -242,12 +207,10 @@ function ProjectCard({ project, index }) {
           )}
         </div>
 
-        {/* =================================================
-            ACTIONS
-        ================================================= */}
+        {/* PROJECT ACTIONS */}
         <div className="mt-7 flex items-center gap-3">
 
-          {/* Case study */}
+          {/* CASE STUDY */}
           <Link
             to={`/projects/${project.slug}`}
             className="
@@ -278,12 +241,12 @@ function ProjectCard({ project, index }) {
             />
           </Link>
 
-          {/* Live project */}
+          {/* LIVE PROJECT */}
           {project.liveUrl && project.liveUrl !== "#" && (
             <a
               href={project.liveUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               onClick={(event) => event.stopPropagation()}
               className="
                 flex
@@ -305,12 +268,12 @@ function ProjectCard({ project, index }) {
             </a>
           )}
 
-          {/* GitHub */}
+          {/* GITHUB */}
           {project.githubUrl && project.githubUrl !== "#" && (
             <a
               href={project.githubUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               onClick={(event) => event.stopPropagation()}
               className="
                 flex
@@ -331,7 +294,6 @@ function ProjectCard({ project, index }) {
               <FaGithub />
             </a>
           )}
-
         </div>
       </div>
     </motion.article>
